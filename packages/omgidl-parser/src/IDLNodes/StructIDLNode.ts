@@ -27,9 +27,9 @@ export class StructIDLNode extends IDLNode<StructASTNode> implements IStructIDLN
   /** Gets node within struct by its local name (unscoped) */
   private getStructMemberNode(name: string): StructMemberIDLNode {
     const maybeStructMember = this.getNode([...this.scopePath, this.name], name);
-    if (maybeStructMember.declarator !== "struct-member") {
+    if (!(maybeStructMember instanceof StructMemberIDLNode)) {
       throw new Error(`Expected ${name} to be a struct member in ${this.scopedIdentifier}`);
     }
-    return maybeStructMember as StructMemberIDLNode;
+    return maybeStructMember;
   }
 }
