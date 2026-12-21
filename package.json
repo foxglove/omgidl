@@ -39,7 +39,7 @@
     "prettier": "3.7.4",
     "ts-jest": "29.4.9",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.76.0"
   },
   "resolutions": {
     "tar": "^8.0.2",
