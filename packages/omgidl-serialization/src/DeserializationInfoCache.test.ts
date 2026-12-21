@@ -1,4 +1,4 @@
-import { IDLMessageDefinition, IDLMessageDefinitionField } from "@foxglove/omgidl-parser";
+import { IDLMessageDefinition } from "@foxglove/omgidl-parser";
 
 import {
   DeserializationInfoCache,
@@ -61,7 +61,7 @@ function makeFieldDeserFromComplexDef(
     name: `${complexDefinition.name ?? ""}_field`,
     type: complexDefinition.name ?? "",
     isComplex: true,
-  } as IDLMessageDefinitionField);
+  });
 }
 describe("DeserializationInfoCache", () => {
   it("creates deserialization info for struct with primitive fields", () => {

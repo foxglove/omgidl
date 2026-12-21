@@ -33,11 +33,11 @@ export function buildMap(definitions: AnyASTNode[]): Map<string, AnyIDLNode> {
         // initialize to -1 so that first value is 0
         let prevEnumValue = -1;
         const enumConstants = node.enumerators.flatMap((m) => {
-          const enumValue = getValueAnnotation(m.annotations) ?? (++prevEnumValue as ConstantValue);
+          const enumValue = getValueAnnotation(m.annotations) ?? ++prevEnumValue;
           if (typeof enumValue !== "number") {
             throw new Error(
               // eslint-disable-next-line @typescript-eslint/no-base-to-string
-              `Enum value, ${enumValue?.toString() ?? "undefined"}, assigned to ${node.name}::${
+              `Enum value, ${enumValue.toString()}, assigned to ${node.name}::${
                 m.name
               } must be a number`,
             );
